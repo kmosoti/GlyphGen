@@ -1,0 +1,17 @@
+[package]
+name = "glyphgen-render-pdf"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+embedded-typst = { workspace = true }
+glyphgen-kernel = { workspace = true }
+glyphgen-ports = { workspace = true }
+typst = { workspace = true }
+typst-layout = { workspace = true }
+typst-pdf = { workspace = true }
+
+[lints]
+workspace = true

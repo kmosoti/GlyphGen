@@ -1,0 +1,13 @@
+[package]
+name = "glyphgen-llm-fake"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+glyphgen-kernel = { workspace = true }
+glyphgen-ports = { workspace = true }
+
+[lints]
+workspace = true

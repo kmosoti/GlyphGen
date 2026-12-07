@@ -1,0 +1,25 @@
+[package]
+name = "glyphgen-sdk"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[features]
+default = ["sqlite", "llm", "pdf", "docx"]
+sqlite = ["dep:glyphgen-store-sqlite"]
+llm = ["dep:glyphgen-llm-openai-compat", "dep:glyphgen-llm-fake"]
+pdf = ["dep:glyphgen-render-pdf"]
+docx = ["dep:glyphgen-render-docx"]
+
+[dependencies]
+glyphgen-kernel = { workspace = true }
+glyphgen-ports = { workspace = true }
+glyphgen-store-sqlite = { workspace = true, optional = true }
+glyphgen-llm-openai-compat = { workspace = true, optional = true }
+glyphgen-llm-fake = { workspace = true, optional = true }
+glyphgen-render-pdf = { workspace = true, optional = true }
+glyphgen-render-docx = { workspace = true, optional = true }
+
+[lints]
+workspace = true

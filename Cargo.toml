@@ -1,0 +1,47 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/glyphgen-kernel",
+    "crates/glyphgen-ports",
+    "crates/glyphgen-sdk",
+    "crates/glyphgen-cli",
+    "adapters/store-sqlite",
+    "adapters/llm-openai-compat",
+    "adapters/llm-fake",
+    "adapters/render-pdf",
+    "adapters/render-docx",
+    "xtask",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100.1"
+license = "Apache-2.0"
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+
+[workspace.dependencies]
+glyphgen-kernel = { path = "crates/glyphgen-kernel" }
+glyphgen-ports = { path = "crates/glyphgen-ports" }
+glyphgen-store-sqlite = { path = "adapters/store-sqlite" }
+glyphgen-llm-openai-compat = { path = "adapters/llm-openai-compat" }
+glyphgen-llm-fake = { path = "adapters/llm-fake" }
+glyphgen-render-pdf = { path = "adapters/render-pdf" }
+glyphgen-render-docx = { path = "adapters/render-docx" }
+glyphgen-sdk = { path = "crates/glyphgen-sdk" }
+
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+docx-rs = "0.4.22"
+embedded-typst = "0.1.0"
+rusqlite = { version = "0.41.1", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+typst = "0.15.1"
+typst-layout = "0.15.1"
+typst-pdf = "0.15.1"
+ureq = { version = "3", default-features = false, features = ["rustls", "platform-verifier"] }
+zip = { version = "8", default-features = false, features = ["deflate"] }
